@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0d0f" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="https://storage.googleapis.com/rc-data-search-imgs-e3f2bfb0d31a3004/img-hash-v1-ad1ed2e193c56332.jpg" />
+  <title>Brakowość</title>
+
+  <style>
+    :root {
+      --bg: #0b0d0f;
+      --card: #17191c;
+      --stroke: #34373d;
+      --text: #ffffff;
+      --hint: #a7a7a7;
+      --orange: #ff8a00;
+      --orange2: #ff7800;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 35% 10%, #15191e 0%, var(--bg) 52%, #050607 100%);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      padding: 8px 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .header {
+      height: 50px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 2px;
+    }
+
+    .title {
+      font-size: 23px;
+      font-weight: 900;
+    }
+
+    .input {
+      width: 100%;
+      height: 50px;
+      background: linear-gradient(135deg, rgba(255,255,255,.035), rgba(255,255,255,.012));
+      border: 1px solid var(--stroke);
+      border-radius: 14px;
+      color: var(--text);
+      font-size: 15px;
+      padding: 0 16px;
+      outline: none;
+    }
+
+    .input::placeholder,
+    .other-input::placeholder {
+      color: var(--hint);
+    }
+
+    .top-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .section {
+      color: var(--orange);
+      font-size: 19px;
+      font-weight: 900;
+      margin: 8px 0 2px 6px;
+    }
+
+    .defects {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .defect {
+      height: 44px;
+      background: linear-gradient(135deg, rgba(255,255,255,.035), rgba(255,255,255,.012));
+      border: 1px solid var(--stroke);
+      border-radius: 13px;
+      display: grid;
+      grid-template-columns: 1fr 36px 38px 36px;
+      align-items: center;
+      padding: 3px 7px 3px 11px;
+      gap: 5px;
+    }
+
+    .defect.other {
+      grid-template-columns: 72px 1fr 36px 38px 36px;
+    }
+
+    .name {
+      font-size: 13.5px;
+      font-weight: 800;
+      line-height: 1.05;
+    }
+
+    .percent-small {
+      color: var(--orange);
+      font-size: 10.5px;
+      margin-top: 1px;
+    }
+
+    .other-input {
+      height: 34px;
+      min-width: 0;
+      background: rgba(0,0,0,.08);
+      border: 1px solid var(--stroke);
+      border-radius: 11px;
+      color: var(--text);
+      padding: 0 8px;
+      outline: none;
+      font-size: 12px;
+    }
+
+    .btn {
+      width: 36px;
+      height: 34px;
+      border: none;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--orange), var(--orange2));
+      color: white;
+      font-size: 18px;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .count {
+      color: var(--orange);
+      text-align: center;
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .summary {
+      margin-top: 8px;
+      height: 68px;
+      background: linear-gradient(135deg, rgba(255,255,255,.04), rgba(255,255,255,.012));
+      border: 1px solid var(--stroke);
+      border-radius: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      align-items: center;
+      padding: 7px 14px;
+    }
+
+    .divider {
+      height: 100%;
+      background: var(--stroke);
+      opacity: .7;
+    }
+
+    .summary-side {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .summary-side.right {
+      padding-left: 12px;
+    }
+
+    .sum-icon {
+      width: 32px;
+      text-align: center;
+      color: var(--orange);
+      font-size: 23px;
+      font-weight: 900;
+    }
+
+    .sum-label {
+      color: var(--hint);
+      font-size: 10.5px;
+      white-space: nowrap;
+    }
+
+    .sum-value {
+      color: var(--orange);
+      font-size: 23px;
+      font-weight: 900;
+      margin-top: 1px;
+    }
+
+    .clear {
+      margin-top: 7px;
+      height: 46px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--orange), var(--orange2));
+      color: #111;
+      font-size: 17px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    @media (max-height: 760px) {
+      .app { padding-top: 5px; gap: 4px; }
+      .header { height: 44px; }
+      .logo { width: 36px; height: 36px; }
+      .title { font-size: 21px; }
+      .input { height: 44px; }
+      .defect { height: 40px; }
+      .name { font-size: 12.5px; }
+      .percent-small { font-size: 10px; }
+      .btn { width: 34px; height: 31px; }
+      .summary { height: 62px; }
+      .clear { height: 42px; }
+      .section { margin-top: 5px; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="app">
+    <div class="header">
+      <img src="data:image/jpeg;base64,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" class="logo" alt="Logo" />
+      <div class="title">Brakowość</div>
+    </div>
+
+    <input id="assortment" class="input" placeholder="Nazwa asortymentu" />
+
+    <div class="top-row">
+      <input id="takty" class="input" type="number" inputmode="numeric" placeholder="Ilość taktów" />
+      <input id="sztuki" class="input" type="number" inputmode="numeric" placeholder="Sztuk na takcie" />
+    </div>
+
+    <div class="section">DEFEKTY</div>
+
+    <section id="defects" class="defects"></section>
+
+    <section class="summary">
+      <div class="summary-side">
+        <div class="sum-icon">▣</div>
+        <div>
+          <div class="sum-label">Łączna ilość braków</div>
+          <div id="totalDefects" class="sum-value">0</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="summary-side right">
+        <div class="sum-icon">%</div>
+        <div>
+          <div class="sum-label">Brakowość</div>
+          <div id="totalPercent" class="sum-value">0.00%</div>
+        </div>
+      </div>
+    </section>
+
+    <button id="clear" class="clear">WYCZYŚĆ</button>
+  </main>
+
+  <script>
+    const defectNames = [
+      "Spękania",
+      "Poderwania",
+      "Wtrącenia (kamień/szkło/barwnik/cement)",
+      "Niezgodny zaciąg boczny / pory",
+      "Miękkie elementy / niedosypania",
+      "Ubytki na fazie / krawędzi",
+      "Ślad od rolki",
+      "Ubytki dolnej krawędzi",
+      "Przełamany kamień na fazie / krawędzi",
+      "Uszkodzenia mechaniczne",
+      "Uszkodzone narożniki",
+      "Inne"
+    ];
+
+    const state = Object.fromEntries(defectNames.map(name => [name, 0]));
+
+    const defectsBox = document.getElementById("defects");
+    const takty = document.getElementById("takty");
+    const sztuki = document.getElementById("sztuki");
+    const totalDefects = document.getElementById("totalDefects");
+    const totalPercent = document.getElementById("totalPercent");
+
+    function createDefectRow(name) {
+      const row = document.createElement("div");
+      row.className = "defect" + (name === "Inne" ? " other" : "");
+
+      const label = document.createElement("div");
+      label.innerHTML = `<div class="name">${name}</div><div class="percent-small" data-percent="${name}">(0.00%)</div>`;
+      row.appendChild(label);
+
+      if (name === "Inne") {
+        const input = document.createElement("input");
+        input.className = "other-input";
+        input.placeholder = "Wpisz defekt...";
+        row.appendChild(input);
+      }
+
+      const minus = document.createElement("button");
+      minus.className = "btn";
+      minus.textContent = "−";
+      minus.onclick = () => {
+        state[name] = Math.max(0, state[name] - 1);
+        update();
+      };
+
+      const count = document.createElement("div");
+      count.className = "count";
+      count.dataset.count = name;
+      count.textContent = "0";
+
+      const plus = document.createElement("button");
+      plus.className = "btn";
+      plus.textContent = "+";
+      plus.onclick = () => {
+        state[name]++;
+        update();
+      };
+
+      row.appendChild(minus);
+      row.appendChild(count);
+      row.appendChild(plus);
+      defectsBox.appendChild(row);
+    }
+
+    defectNames.forEach(createDefectRow);
+
+    function update() {
+      const taktCount = Number(takty.value) || 0;
+      const sztukiCount = Number(sztuki.value) || 0;
+      const pieces = taktCount * sztukiCount;
+      const total = Object.values(state).reduce((a, b) => a + b, 0);
+      const percent = pieces > 0 ? total / pieces * 100 : 0;
+
+      totalDefects.textContent = total;
+      totalPercent.textContent = percent.toFixed(2) + "%";
+
+      defectNames.forEach(name => {
+        document.querySelector(`[data-count="${name}"]`).textContent = state[name];
+        const p = pieces > 0 ? state[name] / pieces * 100 : 0;
+        document.querySelector(`[data-percent="${name}"]`).textContent = `(${p.toFixed(2)}%)`;
+      });
+    }
+
+    takty.addEventListener("input", update);
+    sztuki.addEventListener("input", update);
+
+    document.getElementById("clear").addEventListener("click", () => {
+      document.getElementById("assortment").value = "";
+      takty.value = "";
+      sztuki.value = "";
+      defectNames.forEach(name => state[name] = 0);
+      document.querySelectorAll(".other-input").forEach(i => i.value = "");
+      update();
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js"));
+    }
+  </script>
+</body>
+</html>
