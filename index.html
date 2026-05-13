@@ -76,6 +76,7 @@
     }
 
     .input::placeholder,
+    .stepper-input::placeholder,
     .other-input::placeholder {
       color: var(--hint);
     }
@@ -84,6 +85,56 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
+    }
+
+    .stepper {
+      height: 50px;
+      background: linear-gradient(135deg, rgba(255,255,255,.035), rgba(255,255,255,.012));
+      border: 1px solid var(--stroke);
+      border-radius: 14px;
+      display: grid;
+      grid-template-columns: 36px 1fr 36px;
+      align-items: center;
+      gap: 5px;
+      padding: 0 7px;
+    }
+
+    .stepper-input {
+      width: 100%;
+      min-width: 0;
+      height: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 14px;
+      text-align: center;
+      outline: none;
+      padding: 0 2px;
+    }
+
+    .stepper-input::-webkit-outer-spin-button,
+    .stepper-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .stepper-input {
+      -moz-appearance: textfield;
+    }
+
+    .stepper-btn {
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--orange), var(--orange2));
+      color: white;
+      font-size: 18px;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      line-height: 1;
     }
 
     .section {
@@ -229,6 +280,9 @@
       .logo { width: 36px; height: 36px; }
       .title { font-size: 21px; }
       .input { height: 44px; }
+      .stepper { height: 44px; }
+      .stepper-btn { width: 32px; height: 31px; }
+      .stepper-input { font-size: 13px; }
       .defect { height: 40px; }
       .name { font-size: 12.5px; }
       .percent-small { font-size: 10px; }
@@ -250,7 +304,11 @@
     <input id="assortment" class="input" placeholder="Nazwa asortymentu" />
 
     <div class="top-row">
-      <input id="takty" class="input" type="number" inputmode="numeric" placeholder="Ilość taktów" />
+      <div class="stepper">
+        <button class="stepper-btn" id="taktyMinus" type="button">−</button>
+        <input id="takty" class="stepper-input" type="number" inputmode="numeric" placeholder="Ilość taktów" />
+        <button class="stepper-btn" id="taktyPlus" type="button">+</button>
+      </div>
       <input id="sztuki" class="input" type="number" inputmode="numeric" placeholder="Sztuk na takcie" />
     </div>
 
@@ -305,6 +363,16 @@
     const totalDefects = document.getElementById("totalDefects");
     const totalPercent = document.getElementById("totalPercent");
 
+    document.getElementById("taktyMinus").addEventListener("click", () => {
+      takty.value = Math.max(0, (Number(takty.value) || 0) - 1);
+      update();
+    });
+
+    document.getElementById("taktyPlus").addEventListener("click", () => {
+      takty.value = (Number(takty.value) || 0) + 1;
+      update();
+    });
+
     function createDefectRow(name) {
       const row = document.createElement("div");
       row.className = "defect" + (name === "Inne" ? " other" : "");
@@ -322,6 +390,7 @@
 
       const minus = document.createElement("button");
       minus.className = "btn";
+      minus.type = "button";
       minus.textContent = "−";
       minus.onclick = () => {
         state[name] = Math.max(0, state[name] - 1);
@@ -335,6 +404,7 @@
 
       const plus = document.createElement("button");
       plus.className = "btn";
+      plus.type = "button";
       plus.textContent = "+";
       plus.onclick = () => {
         state[name]++;
