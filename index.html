@@ -4,8 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0b0d0f" />
-  <link rel="manifest" href="manifest.json" />
-  <link rel="apple-touch-icon" href="https://storage.googleapis.com/rc-data-search-imgs-e3f2bfb0d31a3004/img-hash-v1-ad1ed2e193c56332.jpg" />
   <title>Brakowość</title>
 
   <style>
@@ -55,6 +53,7 @@
     .logo {
       width: 40px;
       height: 40px;
+      object-fit: cover;
       border-radius: 2px;
     }
 
@@ -76,7 +75,6 @@
     }
 
     .input::placeholder,
-    .stepper-input::placeholder,
     .other-input::placeholder {
       color: var(--hint);
     }
@@ -93,33 +91,21 @@
       border: 1px solid var(--stroke);
       border-radius: 14px;
       display: grid;
-      grid-template-columns: 36px 1fr 36px;
+      grid-template-columns: 40px 1fr 40px;
       align-items: center;
-      gap: 5px;
-      padding: 0 7px;
+      gap: 6px;
+      padding: 0 8px;
     }
 
     .stepper-input {
       width: 100%;
-      min-width: 0;
-      height: 100%;
       background: transparent;
       border: none;
       color: var(--text);
-      font-size: 14px;
+      font-size: 15px;
       text-align: center;
       outline: none;
-      padding: 0 2px;
-    }
-
-    .stepper-input::-webkit-outer-spin-button,
-    .stepper-input::-webkit-inner-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
-
-    .stepper-input {
-      -moz-appearance: textfield;
+      min-width: 0;
     }
 
     .stepper-btn {
@@ -131,10 +117,7 @@
       color: white;
       font-size: 18px;
       font-weight: 900;
-      display: grid;
-      place-items: center;
       cursor: pointer;
-      line-height: 1;
     }
 
     .section {
@@ -281,8 +264,6 @@
       .title { font-size: 21px; }
       .input { height: 44px; }
       .stepper { height: 44px; }
-      .stepper-btn { width: 32px; height: 31px; }
-      .stepper-input { font-size: 13px; }
       .defect { height: 40px; }
       .name { font-size: 12.5px; }
       .percent-small { font-size: 10px; }
@@ -301,7 +282,62 @@
       <div class="title">Brakowość</div>
     </div>
 
-    <input id="assortment" class="input" placeholder="Nazwa asortymentu" />
+    <input id="assortment" class="input" list="assortmentList" placeholder="Nazwa asortymentu" autocomplete="off" />
+    <datalist id="assortmentList">
+      <option value="3-U Taurus 4,5"></option>
+      <option value="Atena 6"></option>
+      <option value="Cegiełka 4 z fazą"></option>
+      <option value="Cegiełka 6 bez fazy"></option>
+      <option value="Cegiełka 6 z fazą"></option>
+      <option value="Cegiełka 8 bez fazy"></option>
+      <option value="Cegiełka 8 z fazą"></option>
+      <option value="Ciek trójkątny [18/20]/50/50"></option>
+      <option value="Ciek wodny duży (półokrągły) 15/60/50"></option>
+      <option value="DWT 6 z fazą"></option>
+      <option value="DWT 6 z fazą układ ręczny"></option>
+      <option value="DWT 8 bez fazy"></option>
+      <option value="DWT 8 z fazą"></option>
+      <option value="DWT 8 z mini fazą"></option>
+      <option value="DWT 8 UM"></option>
+      <option value="Kambel 6"></option>
+      <option value="Kambel 8"></option>
+      <option value="Kratos 8"></option>
+      <option value="Krawężnik 12x25x100"></option>
+      <option value="Krawężnik 15/30/100"></option>
+      <option value="Krawężnik 20/30/100"></option>
+      <option value="Krawężnik łukowy 15/30/78 R12"></option>
+      <option value="Krawężnik łukowy 15/30/78 R3"></option>
+      <option value="Krawężnik łukowy 15/30/78 R5"></option>
+      <option value="Krawężnik łukowy 15/30/78 R8"></option>
+      <option value="Krawężnik najazdowy 15/22/100"></option>
+      <option value="Krawężnik najazdowy 20/22/100"></option>
+      <option value="Krawężnik skośny lewy/prawy 15/[22/30]/100"></option>
+      <option value="Obrzeże 6x20x100"></option>
+      <option value="Obrzeże 8x25x100"></option>
+      <option value="Obrzeże 8x30x100"></option>
+      <option value="Olimpia 6"></option>
+      <option value="Opornik 12x25x100"></option>
+      <option value="Palisada Kravento 35"></option>
+      <option value="Palisada Metrova"></option>
+      <option value="Palisada Sami 28"></option>
+      <option value="Palisada Verona 28"></option>
+      <option value="Płyta ażurowa 10/40/60 z fazą"></option>
+      <option value="Płyta ażurowa 8/40/60 z fazą"></option>
+      <option value="Płyta Camino 6/20/[30/40/50] Nano"></option>
+      <option value="Płyta Camino 8/20[30/40/50]"></option>
+      <option value="Płyta chodnikowa 7/50/50 z fazą"></option>
+      <option value="Płyta chodnikowa 8/25/25 z fazą"></option>
+      <option value="Płyta chodnikowa 8/30/30 bez fazy"></option>
+      <option value="Płyta Libra 8/40/80 z fazą"></option>
+      <option value="Płyta Marcelo 6"></option>
+      <option value="Płyta Noemi 8"></option>
+      <option value="Płyta Taurus 8"></option>
+      <option value="Płyta Tulo 6"></option>
+      <option value="PROEKO 8"></option>
+      <option value="Sparta 6"></option>
+      <option value="Sparta 8"></option>
+      <option value="Stopnica 15/35/100 z fazą"></option>
+    </datalist>
 
     <div class="top-row">
       <div class="stepper">
@@ -309,6 +345,7 @@
         <input id="takty" class="stepper-input" type="number" inputmode="numeric" placeholder="Ilość taktów" />
         <button class="stepper-btn" id="taktyPlus" type="button">+</button>
       </div>
+
       <input id="sztuki" class="input" type="number" inputmode="numeric" placeholder="Sztuk na takcie" />
     </div>
 
@@ -336,10 +373,66 @@
       </div>
     </section>
 
-    <button id="clear" class="clear">WYCZYŚĆ</button>
+    <button id="clear" class="clear" type="button">WYCZYŚĆ</button>
   </main>
 
   <script>
+    const assortmentMap = {
+      "3-U Taurus 4,5": 1,
+      "Atena 6": 117,
+      "Cegiełka 4 z fazą": 54,
+      "Cegiełka 6 bez fazy": 54,
+      "Cegiełka 6 z fazą": 54,
+      "Cegiełka 8 bez fazy": 54,
+      "Cegiełka 8 z fazą": 54,
+      "Ciek trójkątny [18/20]/50/50": 6,
+      "Ciek wodny duży (półokrągły) 15/60/50": 7,
+      "DWT 6 z fazą": 39,
+      "DWT 6 z fazą układ ręczny": 36,
+      "DWT 8 bez fazy": 39,
+      "DWT 8 z fazą": 39,
+      "DWT 8 z mini fazą": 39,
+      "DWT 8 UM": 33,
+      "Kambel 6": 42,
+      "Kambel 8": 42,
+      "Kratos 8": 1,
+      "Krawężnik 12x25x100": 6,
+      "Krawężnik 15/30/100": 5,
+      "Krawężnik 20/30/100": 4,
+      "Krawężnik łukowy 15/30/78 R12": 4,
+      "Krawężnik łukowy 15/30/78 R3": 4,
+      "Krawężnik łukowy 15/30/78 R5": 4,
+      "Krawężnik łukowy 15/30/78 R8": 4,
+      "Krawężnik najazdowy 15/22/100": 6,
+      "Krawężnik najazdowy 20/22/100": 4,
+      "Krawężnik skośny lewy/prawy 15/[22/30]/100": 2,
+      "Obrzeże 6x20x100": 13,
+      "Obrzeże 8x25x100": 10,
+      "Obrzeże 8x30x100": 10,
+      "Olimpia 6": 18,
+      "Opornik 12x25x100": 6,
+      "Palisada Kravento 35": 56,
+      "Palisada Metrova": 8,
+      "Palisada Sami 28": 18,
+      "Palisada Verona 28": 22,
+      "Płyta ażurowa 10/40/60 z fazą": 4,
+      "Płyta ażurowa 8/40/60 z fazą": 4,
+      "Płyta Camino 6/20/[30/40/50] Nano": 12,
+      "Płyta Camino 8/20[30/40/50]": 12,
+      "Płyta chodnikowa 7/50/50 z fazą": 4,
+      "Płyta chodnikowa 8/25/25 z fazą": 16,
+      "Płyta chodnikowa 8/30/30 bez fazy": 12,
+      "Płyta Libra 8/40/80 z fazą": 3,
+      "Płyta Marcelo 6": 7,
+      "Płyta Noemi 8": 16,
+      "Płyta Taurus 8": 1,
+      "Płyta Tulo 6": 6,
+      "PROEKO 8": 24,
+      "Sparta 6": 30,
+      "Sparta 8": 30,
+      "Stopnica 15/35/100 z fazą": 2
+    };
+
     const defectNames = [
       "Spękania",
       "Poderwania",
@@ -357,11 +450,23 @@
 
     const state = Object.fromEntries(defectNames.map(name => [name, 0]));
 
+    const assortment = document.getElementById("assortment");
     const defectsBox = document.getElementById("defects");
     const takty = document.getElementById("takty");
     const sztuki = document.getElementById("sztuki");
     const totalDefects = document.getElementById("totalDefects");
     const totalPercent = document.getElementById("totalPercent");
+
+    function fillSztukiFromAssortment() {
+      const selected = assortment.value.trim();
+      if (Object.prototype.hasOwnProperty.call(assortmentMap, selected)) {
+        sztuki.value = assortmentMap[selected];
+        update();
+      }
+    }
+
+    assortment.addEventListener("change", fillSztukiFromAssortment);
+    assortment.addEventListener("input", fillSztukiFromAssortment);
 
     document.getElementById("taktyMinus").addEventListener("click", () => {
       takty.value = Math.max(0, (Number(takty.value) || 0) - 1);
@@ -440,17 +545,13 @@
     sztuki.addEventListener("input", update);
 
     document.getElementById("clear").addEventListener("click", () => {
-      document.getElementById("assortment").value = "";
+      assortment.value = "";
       takty.value = "";
       sztuki.value = "";
       defectNames.forEach(name => state[name] = 0);
       document.querySelectorAll(".other-input").forEach(i => i.value = "");
       update();
     });
-
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js"));
-    }
   </script>
 </body>
 </html>
